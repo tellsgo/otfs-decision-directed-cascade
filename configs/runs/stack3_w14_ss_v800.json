@@ -1,0 +1,18 @@
+{
+ "cmd": "train",
+ "out": "runs_v21/stack3_w14_ss_v800",
+ "prev": "runs_v21/stack2_w14_ss_v800",
+ "steps": 25000,
+ "bs": 64,
+ "lr": 0.0002,
+ "compile": true,
+ "seed": 0,
+ "mode": "reg",
+ "anchor": "stack",
+ "scale": 0.0025123796295149037,
+ "model_channels": 32,
+ "channel_mult": "1,2,4",
+ "attention": "",
+ "num_res_blocks": 2,
+ "params": 8262720
+}
