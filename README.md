@@ -1,4 +1,4 @@
-# Decision-Directed Cascaded Channel Estimation Beyond the Design Doppler of OTFS Embedded Pilots
+# Decision-Directed Multistage Channel Estimation Beyond the Design Doppler of OTFS Embedded Pilots
 
 Code for the paper of the same title (under review). The preprint link will be added here.
 
@@ -52,7 +52,8 @@ Table numbers refer to the submitted version.
 
 | In the paper | Result file (`results/v21/`, reference in `reference_results/`) |
 |---|---|
-| Table I and Fig. 1 (stages versus speed, single-stage baseline, cascade on the larger guard) | p5_cascade.json, p5_std1.json, p5_std1_s10.json, p5_k11.json, p5_k11_s10.json, p5_cas_k11.json |
+| Table I and Fig. 1 (stages versus speed, single stage on both guards, same frames as Table II) | p5_r3_std2.json, p5_r3_k11.json |
+| Second frame batch quoted in Setup and Sec. IV-B, cascade on the larger guard (Sec. IV-C) | p5_cascade.json, p5_std1.json, p5_std1_s10.json, p5_k11.json, p5_k11_s10.json, p5_cas_k11.json |
 | Table II, ablation on common frames, C+1 and C+2 controls, data interference (CPU) | p5_r3_w14.json, p5_r3_std2.json, p5_r3_k11.json; row B is p5_cas_k7.json |
 | Rate proxy | computed from the per-frame bit errors in p5_r3_*.json |
 | Linear cascade (window width, sensitivity to decision errors) | p5_twostage_lmmse_snr20.json, p5_iter_lmmse_*.json |

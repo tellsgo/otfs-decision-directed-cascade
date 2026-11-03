@@ -1,4 +1,4 @@
-# Decision-Directed Cascaded Channel Estimation Beyond the Design Doppler of OTFS Embedded Pilots
+# Decision-Directed Multistage Channel Estimation Beyond the Design Doppler of OTFS Embedded Pilots
 
 English: [README.md](README.md)
 
@@ -50,7 +50,8 @@ CUDA_VISIBLE_DEVICES=0 PY=~/miniconda3/envs/otfs/bin/python bash run_all.sh
 
 | 论文内容 | 结果文件（`results/v21/`，参考值在`reference_results/`） |
 |---|---|
-| 表I与图1（各级随速度，单级基线，大保护区上的级联） | p5_cascade.json，p5_std1.json，p5_std1_s10.json，p5_k11.json，p5_k11_s10.json，p5_cas_k11.json |
+| 表I与图1（各级随速度，两种保护区上的单级，与表II同一批帧） | p5_r3_std2.json，p5_r3_k11.json |
+| 第二批帧（Setup与IV-B引用），大保护区上的级联（IV-C） | p5_cascade.json，p5_std1.json，p5_std1_s10.json，p5_k11.json，p5_k11_s10.json，p5_cas_k11.json |
 | 表II（同一批帧上的消融，C+1与C+2对照，数据干扰，CPU） | p5_r3_w14.json，p5_r3_std2.json，p5_r3_k11.json；B行为p5_cas_k7.json |
 | 速率代理 | 由p5_r3_*.json的逐帧误码计算 |
 | 线性级联（窗口宽度、判决错误敏感性） | p5_twostage_lmmse_snr20.json，p5_iter_lmmse_*.json |
