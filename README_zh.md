@@ -54,6 +54,7 @@ CUDA_VISIBLE_DEVICES=0 PY=~/miniconda3/envs/otfs/bin/python bash run_all.sh
 | 第二批帧（Setup与IV-B引用），大保护区上的级联（IV-C） | p5_cascade.json，p5_std1.json，p5_std1_s10.json，p5_k11.json，p5_k11_s10.json，p5_cas_k11.json |
 | 表II（同一批帧上的消融，C+1与C+2对照，数据干扰，CPU） | p5_r3_w14.json，p5_r3_std2.json，p5_r3_k11.json；B行为p5_cas_k7.json |
 | 速率代理 | 由p5_r3_*.json的逐帧误码计算 |
+| IV-E节，抵消后数据泄漏分解为信道误差项与判决误差项（CPU） | p5m_leak_snr20.json，p5m_leak_snr10.json，p5m_leak_summary.json |
 | 线性级联（窗口宽度、判决错误敏感性） | p5_twostage_lmmse_snr20.json，p5_iter_lmmse_*.json |
 | 保护区扫描 | p5_sweep.json |
 | 奇异模能量 | rank_stats.json |

@@ -56,6 +56,7 @@ Table numbers refer to the submitted version.
 | Second frame batch quoted in Setup and Sec. IV-B, cascade on the larger guard (Sec. IV-C) | p5_cascade.json, p5_std1.json, p5_std1_s10.json, p5_k11.json, p5_k11_s10.json, p5_cas_k11.json |
 | Table II, ablation on common frames, C+1 and C+2 controls, data interference (CPU) | p5_r3_w14.json, p5_r3_std2.json, p5_r3_k11.json; row B is p5_cas_k7.json |
 | Rate proxy | computed from the per-frame bit errors in p5_r3_*.json |
+| Sec. IV-E, data leakage after cancellation split into the channel-error and decision-error terms (CPU) | p5m_leak_snr20.json, p5m_leak_snr10.json, p5m_leak_summary.json |
 | Linear cascade (window width, sensitivity to decision errors) | p5_twostage_lmmse_snr20.json, p5_iter_lmmse_*.json |
 | Guard sweep | p5_sweep.json |
 | Singular-mode energy | rank_stats.json |

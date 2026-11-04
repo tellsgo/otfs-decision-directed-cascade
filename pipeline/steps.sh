@@ -22,6 +22,10 @@ ev p5_w14_s10.json $EV --out $O/p5_w14_s10.json --layout w14 --single_stream --t
 ev p5_r3_w14.json $CPU $PY p5_r3_eval.py w14 $O/p5_r3_w14.json
 ev p5_r3_std2.json $CPU $PY p5_r3_eval.py std $O/p5_r3_std2.json
 ev p5_r3_k11.json $CPU $PY p5_r3_eval.py k11 $O/p5_r3_k11.json
+# Sec. IV-E, data leakage after cancellation term by term (CPU, same frames as Table II)
+ev p5m_leak_snr20.json $CPU P5M_SNRS=20 $PY p5m_leak.py $O/p5m_leak_snr20.json 8
+ev p5m_leak_snr10.json $CPU P5M_SNRS=10 $PY p5m_leak.py $O/p5m_leak_snr10.json 8
+ev p5m_leak_summary.json $PY p5m_analyze_leak.py $O $O/p5m_leak_summary.json
 # linear cascade (window width and decision errors), guard sweep, singular-mode energies
 ev p5_twostage_lmmse_snr20.json $PY p5_twostage_lmmse.py 20
 ev p5_iter_lmmse_snr20_k14_L4.json $PY p5_iter_lmmse.py 20 14 4
