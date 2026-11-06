@@ -22,10 +22,27 @@ ev p5_w14_s10.json $EV --out $O/p5_w14_s10.json --layout w14 --single_stream --t
 ev p5_r3_w14.json $CPU $PY p5_r3_eval.py w14 $O/p5_r3_w14.json
 ev p5_r3_std2.json $CPU $PY p5_r3_eval.py std $O/p5_r3_std2.json
 ev p5_r3_k11.json $CPU $PY p5_r3_eval.py k11 $O/p5_r3_k11.json
-# Sec. IV-E, data leakage after cancellation term by term (CPU, same frames as Table II)
+# Table III, Sec. IV and V-D, data leakage after cancellation term by term (CPU, same frames as Table II)
 ev p5m_leak_snr20.json $CPU P5M_SNRS=20 $PY p5m_leak.py $O/p5m_leak_snr20.json 8
 ev p5m_leak_snr10.json $CPU P5M_SNRS=10 $PY p5m_leak.py $O/p5m_leak_snr10.json 8
 ev p5m_leak_summary.json $PY p5m_analyze_leak.py $O $O/p5m_leak_summary.json
+# Table II rows Re-read, stage 2 and 3, and Sec. V-C (GPU; the frames of Table II are drawn on the CPU)
+ev p5m_reread.json $PY p5m_reread.py eval --out $O/p5m_reread.json --prev $R/reread2_w14_ss_v800,$R/reread3_w14_ss_v800
+ev p5m_reread_summary.json $PY p5m_analyze_reread.py $O/p5m_reread.json $O/p5m_reread_summary.json
+# Sec. V-C, last residual block of every stage network (CPU, 2 threads)
+ev p5m_lastblock.json $CPU $PY p5m_lastblock.py $O/p5m_lastblock.json
+# Table IV and Sec. V-E, linear controls and clean-window ceiling, 32768 training frames per anchor (CPU, about 9 GB disk per SNR)
+ev p5m_linear32k_snr20.json $CPU P5M_SNRS=20 P5M_SAME_N=1 P5M_NDRAW=32768 $PY p5m_linear.py $O/p5m_linear32k_snr20.json 8
+ev p5m_linear32k_snr10.json $CPU P5M_SNRS=10 P5M_SAME_N=1 P5M_NDRAW=32768 $PY p5m_linear.py $O/p5m_linear32k_snr10.json 8
+ev p5m_linear32k_summary.json $PY p5m_analyze_linear.py $O $O/p5m_linear32k_summary.json p5m_linear32k
+# Table V and Sec. V-F, iterative read-out of the literature (CPU)
+ev p5m_lit.json $CPU P5M_SNRS=10,20 $PY p5m_lit.py $O/p5m_lit.json 8
+ev p5m_lit_summary.json $PY p5m_analyze_lit.py $O/p5m_lit.json $O/p5m_lit_summary.json
+# Table VI and Sec. V-G, residual structure after the anchor of every stage (CPU)
+ev resid_snr20_v250_summary.json $CPU P5M_SNRS=20 $PY p5m_resid.py 250 $O
+ev resid_snr20_v800_summary.json $CPU P5M_SNRS=20 $PY p5m_resid.py 800 $O
+# Sec. V-D (decision errors per frame), V-F (leakage of the literature read-out), V-G (linear R^2 of stage 2) (CPU)
+ev p5m_checks.json $CPU P5M_SNRS=20 $PY p5m_checks.py $O/p5m_checks.json
 # linear cascade (window width and decision errors), guard sweep, singular-mode energies
 ev p5_twostage_lmmse_snr20.json $PY p5_twostage_lmmse.py 20
 ev p5_iter_lmmse_snr20_k14_L4.json $PY p5_iter_lmmse.py 20 14 4

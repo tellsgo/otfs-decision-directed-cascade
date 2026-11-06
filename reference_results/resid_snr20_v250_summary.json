@@ -1,0 +1,26 @@
+{
+ "S1": {
+  "kurtosis_ci_contains_0": false,
+  "r2_linear": 0.29819855026727804,
+  "r2_best_nonlinear": 0.38192633442227175,
+  "nonlinear_gain": 0.08372778415499371,
+  "unpredictable": false,
+  "label": "structured"
+ },
+ "S2": {
+  "kurtosis_ci_contains_0": false,
+  "r2_linear": 0.015352844060124493,
+  "r2_best_nonlinear": 0.41755046537657503,
+  "nonlinear_gain": 0.40219762131645054,
+  "unpredictable": false,
+  "label": "structured"
+ },
+ "S3": {
+  "kurtosis_ci_contains_0": false,
+  "r2_linear": 0.006454612545573335,
+  "r2_best_nonlinear": 0.41389348359067,
+  "nonlinear_gain": 0.4074388710450967,
+  "unpredictable": false,
+  "label": "structured"
+ }
+}

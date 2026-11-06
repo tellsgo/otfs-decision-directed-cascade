@@ -52,6 +52,17 @@ def argv_of(name, c):
             if k in c:
                 args += [f'--{k}', str(c[k])]
         args += ['--steps', str(steps)] + (['--compile'] if c.get('compile') and not SMOKE else [])
+    elif c.get('anchor') == 'reread':                     # p5m_reread.py train (control that re-reads the raw window)
+        deps.append('reg_w14_ss_v800')
+        args = ['p5m_reread.py', 'train', '--out', out]
+        if c.get('prev'):
+            p, pp = dep(c['prev']); deps.append(p); args += ['--prev', pp]
+        else:
+            args += ['--prev', '']
+        for k in ('bs', 'micro', 'lr', 'seed'):
+            if k in c:
+                args += [f'--{k}', str(c[k])]
+        args += ['--steps', str(steps)]
     else:                                                 # otfs5.train
         args = ['-m', 'otfs5.train', '--out', out, '--mode', c['train_mode']]
         if c.get('teacher'):

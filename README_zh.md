@@ -14,7 +14,7 @@ English: [README.md](README.md)
 | `configs/runs/` | 本文每个网络的训练配置（原始训练时保存的config.json） |
 | `pipeline/` | 一键运行的步骤：`train_run.py`训练，`steps.sh`评估，`check_results.py`对比 |
 | `reference_results/` | 论文里数字的出处（原始结果），用于对比你复现的结果 |
-| `results/v21/`，`runs_v21/`，`lmmse_v21/` | 运行后生成：结果、网络、LMMSE锚点 |
+| `results/v21/`，`runs_v21/`，`lmmse_v21/`，`lin_anchors_v21/` | 运行后生成：结果、网络、LMMSE锚点、线性对照的锚点 |
 
 ## 环境
 
@@ -30,7 +30,7 @@ pip install -r requirements.txt
 
 ```
 bash run_all.sh smoke    # 先做环境检查：GPU上几分钟；没有GPU时加 OTFS_DEV=cpu，约半小时
-bash run_all.sh weights  # 下载论文训练好的网络（366 MB，GitHub release），之后 eval、check 不必训练
+bash run_all.sh weights  # 下载论文训练好的网络（433 MB，GitHub release），之后 eval、check 不必训练
 bash run_all.sh          # 完整复现：训练全部网络，跑全部评估，最后和论文数字对比
 ```
 
@@ -44,20 +44,28 @@ CUDA_VISIBLE_DEVICES=0 PY=~/miniconda3/envs/otfs/bin/python bash run_all.sh
 
 ## 需要的算力
 
-本文共训练11个网络，按每步约0.5秒估计，单卡训练约49 GPU小时，另加锚点构建和评估若干小时；用`run_all.sh weights`可免去训练，只需评估，但锚点构建和全部评估仍要若干GPU小时、占数十GB硬盘。LMMSE锚点按信噪比网格缓存在`lmmse_v21/`，可能占用数十GB硬盘，构建联合锚点时显存建议不少于48 GB。
+级联与对照的11个网络按每步约0.5秒估计，单卡训练约49 GPU小时。重读对照的2个网络在RTX 3080上以每批32帧训练，各约4小时。另加锚点构建和评估若干小时。用`run_all.sh weights`可免去训练，只需评估，但锚点构建和全部评估仍要若干GPU小时、占数十GB硬盘。LMMSE锚点按信噪比网格缓存在`lmmse_v21/`，可能占用数十GB硬盘，构建联合锚点时显存建议不少于48 GB。表III至表VI的CPU步骤各需若干CPU小时，线性对照的锚点缓存在`lin_anchors_v21/`，每个信噪比约9 GB。
 
 ## 结果与论文的对应
 
-| 论文内容 | 结果文件（`results/v21/`，参考值在`reference_results/`） |
-|---|---|
-| 表I与图1（各级随速度，两种保护区上的单级，与表II同一批帧） | p5_r3_std2.json，p5_r3_k11.json |
-| 第二批帧（Setup与IV-B引用），大保护区上的级联（IV-C） | p5_cascade.json，p5_std1.json，p5_std1_s10.json，p5_k11.json，p5_k11_s10.json，p5_cas_k11.json |
-| 表II（同一批帧上的消融，C+1与C+2对照，数据干扰，CPU） | p5_r3_w14.json，p5_r3_std2.json，p5_r3_k11.json；B行为p5_cas_k7.json |
-| 速率代理 | 由p5_r3_*.json的逐帧误码计算 |
-| IV-E节，抵消后数据泄漏分解为信道误差项与判决误差项（CPU） | p5m_leak_snr20.json，p5m_leak_snr10.json，p5m_leak_summary.json |
-| 线性级联（窗口宽度、判决错误敏感性） | p5_twostage_lmmse_snr20.json，p5_iter_lmmse_*.json |
-| 保护区扫描 | p5_sweep.json |
-| 奇异模能量 | rank_stats.json |
+表、图、节号以论文为准。脚本都在`code/`，每条命令都在`pipeline/steps.sh`。
+
+| 论文内容 | 脚本 | 结果文件（`results/v21/`，参考值在`reference_results/`） |
+|---|---|---|
+| 表I与图1（各级随速度，两种保护区上的单级） | p5_r3_eval.py | p5_r3_std2.json，p5_r3_k11.json |
+| 表II中A、C、C+1、C+2、本文级联、K11各行与数据干扰行（CPU） | p5_r3_eval.py | p5_r3_w14.json，p5_r3_std2.json，p5_r3_k11.json |
+| 表II中B行，V-A与V-B节引用的第二批帧 | otfs5/cascade.py，otfs5/evaluate.py | p5_cas_k7.json，p5_cascade.json，p5_std1.json，p5_std1_s10.json，p5_k11.json，p5_k11_s10.json，p5_cas_k11.json |
+| 表II中Re-read第2、3级两行，V-C节 | p5m_reread.py，p5m_analyze_reread.py | p5m_reread.json，p5m_reread_summary.json |
+| V-C节，各级网络最后一个残差块的统计（CPU） | p5m_lastblock.py | p5m_lastblock.json |
+| 表III，第IV节与V-D节，抵消后泄漏的逐项分解与闭式（CPU） | p5m_leak.py，p5m_analyze_leak.py | p5m_leak_snr20.json，p5m_leak_snr10.json，p5m_leak_summary.json |
+| V-D节逐帧判决错误，V-F节Lit-W的泄漏，V-G节第2级残差的线性R²（CPU） | p5m_checks.py | p5m_checks.json |
+| 表IV与V-E节，线性对照与无数据窗上限，每个锚点32768帧统计（CPU） | p5m_linear.py，p5m_analyze_linear.py | p5m_linear32k_snr20.json，p5m_linear32k_snr10.json，p5m_linear32k_summary.json |
+| 表V与V-F节，文献中的迭代读出（CPU）；S3-lin行取自表IV，Learned S3行取自p5_r3_std2.json | p5m_lit.py，p5m_analyze_lit.py | p5m_lit.json，p5m_lit_summary.json |
+| 表VI与V-G节，各级锚点之后的残差结构（CPU） | p5m_resid.py，residual_test/residual_test.py | resid_snr20_v250_S{1,2,3}.json，resid_snr20_v800_S{1,2,3}.json及对应_summary.json |
+| V-H节速率代理 | 由逐帧误码计算 | p5_r3_*.json |
+| V-A节窗口宽度，V-I节判决错误敏感性（线性级联） | p5_iter_lmmse.py，p5_twostage_lmmse.py | p5_iter_lmmse_*.json，p5_twostage_lmmse_snr20.json |
+| 第II节奇异模能量 | rank_stats.py | rank_stats.json |
+| 选定帧结构时的布局扫描（论文未引用） | sweep_p5.py | p5_sweep.json |
 
 `bash run_all.sh check`会逐个文件比较你的结果和参考值，列出最大差值。重新训练的网络和不同的GPU会带来小差异，一般在百分之几到十分之一dB，论文的结论不应改变。
 
