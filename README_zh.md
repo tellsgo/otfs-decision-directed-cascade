@@ -52,7 +52,7 @@ CUDA_VISIBLE_DEVICES=0 PY=~/miniconda3/envs/otfs/bin/python bash run_all.sh
 
 | 论文内容 | 脚本 | 结果文件（`results/v21/`，参考值在`reference_results/`） |
 |---|---|---|
-| 表I与图1（各级随速度，两种保护区上的单级） | p5_r3_eval.py | p5_r3_std2.json，p5_r3_k11.json |
+| 表I与图2（各级随速度，两种保护区上的单级） | p5_r3_eval.py | p5_r3_std2.json，p5_r3_k11.json |
 | 表II中A、C、C+1、C+2、本文级联、K11各行与数据干扰行（CPU） | p5_r3_eval.py | p5_r3_w14.json，p5_r3_std2.json，p5_r3_k11.json |
 | 表II中B行，V-A与V-B节引用的第二批帧 | otfs5/cascade.py，otfs5/evaluate.py | p5_cas_k7.json，p5_cascade.json，p5_std1.json，p5_std1_s10.json，p5_k11.json，p5_k11_s10.json，p5_cas_k11.json |
 | 表II中Re-read第2、3级两行，V-C节 | p5m_reread.py，p5m_analyze_reread.py | p5m_reread.json，p5m_reread_summary.json |

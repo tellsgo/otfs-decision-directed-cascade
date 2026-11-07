@@ -8,7 +8,7 @@ ev() { local out="$O/$1"; shift; if [ -f "$out" ]; then echo "[skip] $(basename 
 CPU="env CUDA_VISIBLE_DEVICES= OTFS_DEV=cpu OTFS_THREADS=${OTFS_THREADS:-16}"
 EV="$PY -m otfs5.evaluate"
 S1=$R/reg_std_ss_v800/best.pt; SP="--snrs 10,20 --speeds 120,250,500,650,800 --n 512"
-# Table I and Fig. 1: cascade on the 6.73% guard, single stages, cascade on the 10.44% guard
+# Table I and Fig. 2: cascade on the 6.73% guard, single stages, cascade on the 10.44% guard
 ev p5_cascade.json $PY -m otfs5.cascade eval --out $O/p5_cascade.json --stage1 $S1 --prev $R/cas2_std_ss_v800,$R/cas3_std_ss_v800 $SP
 ev p5_std1.json $EV --out $O/p5_std1.json --layout std --single_stream --train_speed_hi 800 --methods ls,lmmse --nets reg=$S1 --snrs 10,20 --speeds 120,250,500,650,800 --speed_snr 20 --n 512 --ber
 ev p5_k11.json $EV --out $O/p5_k11.json --layout k11 --single_stream --train_speed_hi 800 --methods ls,lmmse --nets reg=$R/reg_k11_ss_v800/best.pt --snrs 10,20 --speeds 120,250,500,650,800 --speed_snr 20 --n 512 --ber

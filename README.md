@@ -52,7 +52,7 @@ Table, figure and section numbers refer to the paper. Every script is in `code/`
 
 | In the paper | Script | Result file (`results/v21/`, reference in `reference_results/`) |
 |---|---|---|
-| Table I and Fig. 1 (stages versus speed, single stage on both guards) | p5_r3_eval.py | p5_r3_std2.json, p5_r3_k11.json |
+| Table I and Fig. 2 (stages versus speed, single stage on both guards) | p5_r3_eval.py | p5_r3_std2.json, p5_r3_k11.json |
 | Table II, rows A, C, C+1, C+2, proposed, K11 and the data interference row (CPU) | p5_r3_eval.py | p5_r3_w14.json, p5_r3_std2.json, p5_r3_k11.json |
 | Table II, row B and the second batch of frames of Sec. V-A and V-B | otfs5/cascade.py, otfs5/evaluate.py | p5_cas_k7.json, p5_cascade.json, p5_std1.json, p5_std1_s10.json, p5_k11.json, p5_k11_s10.json, p5_cas_k11.json |
 | Table II, rows Re-read, stage 2 and stage 3, and Sec. V-C | p5m_reread.py, p5m_analyze_reread.py | p5m_reread.json, p5m_reread_summary.json |
