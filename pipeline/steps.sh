@@ -1,13 +1,21 @@
 #!/bin/bash
 # Evaluations behind the paper, in order.  A result that already exists is skipped (delete it to recompute).
 # Run through run_all.sh (it sets ROOT and PY).  CPU-only steps use OTFS_THREADS threads (default 16).
-set -e
-cd "$ROOT/code"; R="$ROOT/runs_v21"; O="$ROOT/results/v21"
+# A failed step is reported and the next steps still run; the summary at the end lists the failures (exit 1 if any).
+cd "$ROOT/code" || exit 1; R="$ROOT/runs_v21"; O="$ROOT/results/v21"
 ev() { local out="$O/$1"; shift; if [ -f "$out" ]; then echo "[skip] $(basename "$out")"; return; fi
-       echo "[eval] $(basename "$out")"; "$@" > "$out.log" 2>&1 || { echo "failed, see $out.log"; exit 1; }; }
+       echo "[eval] $(basename "$out")"; "$@" > "$out.log" 2>&1 && { DONE_N=$((DONE_N+1)); return; }
+       echo "[FAILED] $(basename "$out"), see $out.log"; FAILED+=("$(basename "$out")"); }
+DONE_N=0; FAILED=()
+summary() { echo "== $DONE_N steps computed now, ${#FAILED[@]} failed${FAILED:+: ${FAILED[*]}}"; [ ${#FAILED[@]} -eq 0 ]; }
 CPU="env CUDA_VISIBLE_DEVICES= OTFS_DEV=cpu OTFS_THREADS=${OTFS_THREADS:-16}"
 EV="$PY -m otfs5.evaluate"
 S1=$R/reg_std_ss_v800/best.pt; SP="--snrs 10,20 --speeds 120,250,500,650,800 --n 512"
+# LMMSE anchors of the six cascade stage networks (7 x 1.9 GB each, about 82 GB, too large for the release):
+# rebuilt from the released networks before every step that reads them, a few minutes per network on the GPU
+echo "[anchors] stage_anchor_snr*.pt of the cascade networks"
+$PY build_stage_anchors.py "$ROOT" $(grep '^cas' "$ROOT/pipeline/runs.txt") > "$O/stage_anchors.log" 2>&1 \
+  || { echo "[FAILED] stage anchors, see $O/stage_anchors.log"; FAILED+=(stage_anchors); }
 # Table I and Fig. 2: cascade on the 6.73% guard, single stages, cascade on the 10.44% guard
 ev p5_cascade.json $PY -m otfs5.cascade eval --out $O/p5_cascade.json --stage1 $S1 --prev $R/cas2_std_ss_v800,$R/cas3_std_ss_v800 $SP
 ev p5_std1.json $EV --out $O/p5_std1.json --layout std --single_stream --train_speed_hi 800 --methods ls,lmmse --nets reg=$S1 --snrs 10,20 --speeds 120,250,500,650,800 --speed_snr 20 --n 512 --ber
@@ -50,4 +58,4 @@ ev p5_iter_lmmse_snr20_k31_L3.json $PY p5_iter_lmmse.py 20 31 3
 ev p5_iter_lmmse_snr10_k14_L3.json $PY p5_iter_lmmse.py 10 14 3
 ev p5_sweep.json $PY sweep_p5.py
 ev rank_stats.json $PY rank_stats.py
-echo P5 EVALUATIONS DONE
+echo P5 EVALUATIONS FINISHED; summary
