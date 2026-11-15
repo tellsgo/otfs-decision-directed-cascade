@@ -13,7 +13,7 @@ The guard region of an embedded pilot is sized for a design Doppler (500 km/h he
 | `configs/runs/` | Training configuration of every network of the paper (the `config.json` saved at training time) |
 | `pipeline/` | The one-command steps: `train_run.py` trains, `steps.sh` evaluates, `check_results.py` compares |
 | `reference_results/` | The raw results behind the numbers in the paper, to compare your run against |
-| `results/v21/`, `runs_v21/`, `lmmse_v21/`, `lin_anchors_v21/` | Created by a run: results, networks, LMMSE anchors, anchors of the linear controls |
+| `results/v21/`, `runs_v21/`, `lmmse_v21/`, `lin_anchors_v21/` | Created by a run: results, networks, LMMSE anchors, anchors of the linear benchmarks |
 
 ## Environment
 
@@ -44,7 +44,7 @@ Rerunning the same command after an interruption continues where it stopped: fin
 
 ## Compute
 
-Training the 11 networks of the cascade and its controls takes about 49 GPU hours on one GPU (about 0.5 s per step). The two networks of the re-read control were trained on an RTX 3080 with micro-batches of 32 frames, about 4 hours each. Anchors and evaluation take a few hours more. With `run_all.sh weights` the training is skipped and only the evaluation remains: building the anchors and rerunning every evaluation still takes a few GPU hours and more than 100 GB of disk. The LMMSE anchors of the six cascade stage networks (`stage_anchor_snr*.pt`, seven of 1.9 GB per network, about 82 GB) are too large for the release, so `eval` first rebuilds them from the released networks (`code/build_stage_anchors.py`, a few minutes per network on the GPU). Build them on the GPU: the frames come from the CUDA random generator, the rebuilt anchors then differ from those of the paper by 1 to 2.5% in Frobenius norm, and the NMSE of the cascade rows moves by at most 0.004 dB. A CPU build draws other frames and does not match the paper. The LMMSE anchors are cached per SNR in `lmmse_v21/` and can take tens of GB of disk; building the joint anchor needs at least 48 GB of GPU memory. The CPU steps of Tables III to VI take several CPU hours each, and the anchors of the linear controls in `lin_anchors_v21/` take about 9 GB of disk per SNR.
+Training the 11 networks of the cascade and its controls takes about 49 GPU hours on one GPU (about 0.5 s per step). The two networks of the re-read control were trained on an RTX 3080 with micro-batches of 32 frames, about 4 hours each. Anchors and evaluation take a few hours more. With `run_all.sh weights` the training is skipped and only the evaluation remains: building the anchors and rerunning every evaluation still takes a few GPU hours and more than 100 GB of disk. The LMMSE anchors of the six cascade stage networks (`stage_anchor_snr*.pt`, seven of 1.9 GB per network, about 82 GB) are too large for the release, so `eval` first rebuilds them from the released networks (`code/build_stage_anchors.py`, a few minutes per network on the GPU). Build them on the GPU: the frames come from the CUDA random generator, the rebuilt anchors then differ from those of the paper by 1 to 2.5% in Frobenius norm, and the NMSE of the cascade rows moves by at most 0.004 dB. A CPU build draws other frames and does not match the paper. The LMMSE anchors are cached per SNR in `lmmse_v21/` and can take tens of GB of disk; building the joint anchor needs at least 48 GB of GPU memory. The CPU steps of Tables III to VI take several CPU hours each, and the anchors of the linear benchmarks in `lin_anchors_v21/` take about 9 GB of disk per SNR.
 
 ## Results and the paper
 
@@ -52,16 +52,16 @@ Table, figure and section numbers refer to the paper. Every script is in `code/`
 
 | In the paper | Script | Result file (`results/v21/`, reference in `reference_results/`) |
 |---|---|---|
-| Table I and Fig. 2 (stages versus speed, single stage on both guards) | p5_r3_eval.py | p5_r3_std2.json, p5_r3_k11.json |
-| Table II, rows A, C, C+1, C+2, proposed, K11 and the data interference row (CPU) | p5_r3_eval.py | p5_r3_w14.json, p5_r3_std2.json, p5_r3_k11.json |
-| Table II, row B and the second batch of frames of Sec. V-A and V-B | otfs5/cascade.py, otfs5/evaluate.py | p5_cas_k7.json, p5_cascade.json, p5_std1.json, p5_std1_s10.json, p5_k11.json, p5_k11_s10.json, p5_cas_k11.json |
-| Table II, rows Re-read, stage 2 and stage 3, and Sec. V-C | p5m_reread.py, p5m_analyze_reread.py | p5m_reread.json, p5m_reread_summary.json |
+| Table II and Fig. 2 (stages versus speed, single stage on both guards) | p5_r3_eval.py | p5_r3_std2.json, p5_r3_k11.json |
+| Table III, rows A, C, C+1, C+2, proposed, K11 and the data interference row (CPU) | p5_r3_eval.py | p5_r3_w14.json, p5_r3_std2.json, p5_r3_k11.json |
+| Table III, row B and the independent Monte Carlo set of frames of Sec. V-A and V-B | otfs5/cascade.py, otfs5/evaluate.py | p5_cas_k7.json, p5_cascade.json, p5_std1.json, p5_std1_s10.json, p5_k11.json, p5_k11_s10.json, p5_cas_k11.json |
+| Table III, rows Re-read, stage 2 and stage 3, and Sec. V-C | p5m_reread.py, p5m_analyze_reread.py | p5m_reread.json, p5m_reread_summary.json |
 | Sec. V-C, last residual block of every stage network (CPU) | p5m_lastblock.py | p5m_lastblock.json |
-| Table III, Sec. IV and V-D, leakage after cancellation term by term and its closed forms (CPU) | p5m_leak.py, p5m_analyze_leak.py | p5m_leak_snr20.json, p5m_leak_snr10.json, p5m_leak_summary.json |
+| Table IV, Sec. IV and V-D, leakage after cancellation term by term and its closed forms (CPU) | p5m_leak.py, p5m_analyze_leak.py | p5m_leak_snr20.json, p5m_leak_snr10.json, p5m_leak_summary.json |
 | Sec. V-D, decision errors per frame; Sec. V-F, leakage of Lit-W; Sec. V-G, linear R² of the stage-2 residual (CPU) | p5m_checks.py | p5m_checks.json |
-| Table IV and Sec. V-E, linear controls and the clean-window ceiling, 32768 training frames per anchor (CPU) | p5m_linear.py, p5m_analyze_linear.py | p5m_linear32k_snr20.json, p5m_linear32k_snr10.json, p5m_linear32k_summary.json |
-| Table V and Sec. V-F, iterative read-out of the literature (CPU); row S3-lin from Table IV, row Learned S3 from p5_r3_std2.json | p5m_lit.py, p5m_analyze_lit.py | p5m_lit.json, p5m_lit_summary.json |
-| Table VI and Sec. V-G, residual structure after the anchor of every stage (CPU) | p5m_resid.py, residual_test/residual_test.py | resid_snr20_v250_S{1,2,3}.json, resid_snr20_v800_S{1,2,3}.json and their _summary.json |
+| Table V and Sec. V-E, linear benchmarks and the clean-window ceiling, 32768 training frames per anchor (CPU) | p5m_linear.py, p5m_analyze_linear.py | p5m_linear32k_snr20.json, p5m_linear32k_snr10.json, p5m_linear32k_summary.json |
+| Table VI and Sec. V-F, iterative read-out of the literature (CPU); row S3-lin from Table V, row Learned S3 from p5_r3_std2.json | p5m_lit.py, p5m_analyze_lit.py | p5m_lit.json, p5m_lit_summary.json |
+| Table VII and Sec. V-G, residual structure after the anchor of every stage (CPU) | p5m_resid.py, residual_test/residual_test.py | resid_snr20_v250_S{1,2,3}.json, resid_snr20_v800_S{1,2,3}.json and their _summary.json |
 | Sec. V-H, rate proxy | computed from the per-frame bit errors | p5_r3_*.json |
 | Sec. V-A, window width, and Sec. V-I, sensitivity to decision errors (linear cascade) | p5_iter_lmmse.py, p5_twostage_lmmse.py | p5_iter_lmmse_*.json, p5_twostage_lmmse_snr20.json |
 | Sec. II, singular-mode energy | rank_stats.py | rank_stats.json |
