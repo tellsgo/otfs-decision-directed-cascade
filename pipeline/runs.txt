@@ -11,3 +11,9 @@ stack2_w14_ss_v800
 stack3_w14_ss_v800
 reread2_w14_ss_v800
 reread3_w14_ss_v800
+reg_k3_ss_v800
+cas2_k3_ss_v800
+cas3_k3_ss_v800
+reg_k4_ss_v800
+cas2_k4_ss_v800
+cas3_k4_ss_v800

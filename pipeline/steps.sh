@@ -30,6 +30,9 @@ ev p5_w14_s10.json $EV --out $O/p5_w14_s10.json --layout w14 --single_stream --t
 ev p5_r3_w14.json $CPU $PY p5_r3_eval.py w14 $O/p5_r3_w14.json
 ev p5_r3_std2.json $CPU $PY p5_r3_eval.py std $O/p5_r3_std2.json
 ev p5_r3_k11.json $CPU $PY p5_r3_eval.py k11 $O/p5_r3_k11.json
+# Sec. V-C and Fig. 3, guards designed for a lower speed (k_max = 3 and 4), on the frames of Table II (CPU)
+ev p5_r3_k3.json $CPU $PY p5_r3_eval.py k3 $O/p5_r3_k3.json
+ev p5_r3_k4.json $CPU $PY p5_r3_eval.py k4 $O/p5_r3_k4.json
 # Table III, Sec. IV and V-D, data leakage after cancellation term by term (CPU, same frames as Table II)
 ev p5m_leak_snr20.json $CPU P5M_SNRS=20 $PY p5m_leak.py $O/p5m_leak_snr20.json 8
 ev p5m_leak_snr10.json $CPU P5M_SNRS=10 $PY p5m_leak.py $O/p5m_leak_snr10.json 8

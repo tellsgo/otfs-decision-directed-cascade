@@ -4,6 +4,7 @@ cancellation.  One receiver family per run (GPU memory):
   std : stage 1 (A), cascade stages 2 and 3 with cancellation (proposed), 6.73% guard, |kappa| <= 14 after stage 1
   w14 : wide single stage (C) and the stacked refinements without cancellation (p5_stack.py)
   k11 : stage 1 and cascade stage 3 on the 10.44% guard, |kappa| <= 22 after stage 1
+  k3, k4 : the same on the guards designed for 200 and 300 km/h at 3.5 GHz (Sec. V-C, guard-design sweep), |kappa| <= 2K
   python p5_r3_eval.py FAMILY OUT.json"""
 import json, math, sys, zlib, torch
 import otfs5.cascade as oc
@@ -30,8 +31,8 @@ def frame_errors(link, d, Hh):
 
 class Chain:
     def __init__(self, fam):
-        if fam in ('std', 'k11'):
-            lay, k2 = ('std', 14) if fam == 'std' else ('k11', 22)
+        if fam in ('std', 'k11') or (fam.startswith('k') and fam[1:].isdigit()):
+            lay, k2 = ('std', 14) if fam == 'std' else (fam, 2 * int(fam[1:]))
             self.link = Link(layout=get_layout(lay), data_tx=(0,)); self.link2 = wide_link(self.link, k2)
             self.a1 = AnchorBank(self.link, lay, speed_range=(30.0, 800.0), snrs=SNRS, device=dev)
             self.nets = [load_net(f'{R}/reg_{lay}_ss_v800/best.pt', dev=dev)] + [load_net(f'{R}/cas{k}_{lay}_ss_v800/best.pt', dev=dev) for k in (2, 3)]
