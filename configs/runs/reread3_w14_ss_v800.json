@@ -1,7 +1,7 @@
 {
  "cmd": "train",
- "out": "runs_v21/reread3_w14_ss_v800",
- "prev": "runs_v21/reread2_w14_ss_v800",
+ "out": "runs_v22/reread3_w14_ss_v800",
+ "prev": "runs_v22/reread2_w14_ss_v800",
  "steps": 25000,
  "bs": 64,
  "micro": 32,
@@ -11,7 +11,7 @@
  "val_every": 5000,
  "mode": "reg",
  "anchor": "reread",
- "scale": 0.0018587869901034114,
+ "scale": 0.001877356289527263,
  "model_channels": 32,
  "channel_mult": "1,2,4",
  "attention": "",

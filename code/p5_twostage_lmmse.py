@@ -33,4 +33,4 @@ for k2 in (14, 31):
                  ser_stage1=ser, k11_single=nmse_db(A11(d11['Hls']), d11['H'])[0])
         res[f'k2={k2}_v={v}'] = r
         print(f'SNR {snr:g} kmax2 {k2:2d} v {v:4d}: stage1 {r["stage1"]:6.2f} stage2 {r["stage2"]:6.2f} (oracle data {r["stage2_oracle_data"]:6.2f}) SER1 {ser:.3f} | k11 single {r["k11_single"]:6.2f}', flush=True)
-json.dump(res, open(f'__OTFS_ROOT__/results/v21/p5_twostage_lmmse_snr{snr:g}.json', 'w'), indent=1)
+json.dump(res, open(f'__OTFS_ROOT__/results/v22/p5_twostage_lmmse_snr{snr:g}.json', 'w'), indent=1)

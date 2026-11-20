@@ -19,4 +19,4 @@ for name, centre in [('std', False), ('k11', False), ('dc3', True), ('dc5', True
     out[key] = row
     print(f"{key:12s} {100*row['overhead']:5.2f}% LMMSE@20dB by speed 120/250/500/650/800:",
           ' '.join(f"{row[f'lmmse_20_{v}']:6.2f}" for v in (120, 250, 500, 650, 800)), flush=True)
-json.dump(out, open('__OTFS_ROOT__/results/v21/p5_sweep.json', 'w'), indent=1)
+json.dump(out, open('__OTFS_ROOT__/results/v22/p5_sweep.json', 'w'), indent=1)

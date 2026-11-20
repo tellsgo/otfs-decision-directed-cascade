@@ -16,7 +16,7 @@ English: [README.md](README.md)
 | `configs/runs/` | 本文每个网络的训练配置（原始训练时保存的config.json） |
 | `pipeline/` | 一键运行的步骤：`train_run.py`训练，`steps.sh`评估，`check_results.py`对比 |
 | `reference_results/` | 论文里数字的出处（原始结果），用于对比你复现的结果 |
-| `results/v21/`，`runs_v21/`，`lmmse_v21/`，`lin_anchors_v21/` | 运行后生成：结果、网络、LMMSE锚点、线性对照的锚点 |
+| `results/v22/`，`runs_v22/`，`lmmse_v22/`，`lin_anchors_v22/` | 运行后生成：结果、网络、LMMSE锚点、线性对照的锚点 |
 
 ## 环境
 
@@ -42,17 +42,17 @@ bash run_all.sh          # 完整复现：训练全部网络，跑全部评估�
 CUDA_VISIBLE_DEVICES=0 PY=~/miniconda3/envs/otfs/bin/python bash run_all.sh
 ```
 
-中断后重新运行同一条命令即可：训练好的网络（目录里有`DONE`）和已有的结果会自动跳过，训练到一半的网络从`last.pt`继续。某一步评估失败不会中断其余步骤：`eval`会报告它、继续跑完剩下的步骤，并在最后列出全部失败项（日志在`results/v21/`）。长任务请放在`tmux`或`screen`里跑。
+中断后重新运行同一条命令即可：训练好的网络（目录里有`DONE`）和已有的结果会自动跳过，训练到一半的网络从`last.pt`继续。某一步评估失败不会中断其余步骤：`eval`会报告它、继续跑完剩下的步骤，并在最后列出全部失败项（日志在`results/v22/`）。长任务请放在`tmux`或`screen`里跑。
 
 ## 需要的算力
 
-级联与对照的11个网络按每步约0.5秒估计，单卡训练约49 GPU小时。重读对照的2个网络在RTX 3080上以每批32帧训练，各约4小时。保护区设计速度扫描的6个网络（`reg/cas2/cas3_k3`与`_k4`）在RTX PRO 6000上每种保护区约3小时。另加锚点构建和评估若干小时。用`run_all.sh weights`可免去训练，只需评估，但锚点构建和全部评估仍要若干GPU小时、占100 GB以上硬盘。级联十个阶段网络的LMMSE锚点（`stage_anchor_snr*.pt`，每个网络7个；6.73%与10.44%保护区的六个网络各1.9 GB，更小保护区的四个网络各0.9到1.1 GB，共约112 GB）太大，不随release发布，`eval`会先用发布的网络重建它们（`code/build_stage_anchors.py`，GPU上每个网络几分钟）。请在GPU上重建：训练帧由CUDA随机数生成器抽取，重建的锚点与论文所用的相差1%到2.5%（Frobenius范数），级联各行的NMSE变化不超过0.004 dB。在CPU上重建会抽到另一批帧，结果对不上论文。LMMSE锚点按信噪比网格缓存在`lmmse_v21/`，可能占用数十GB硬盘，构建联合锚点时显存建议不少于48 GB。表III至表VI的CPU步骤各需若干CPU小时，线性对照的锚点缓存在`lin_anchors_v21/`，每个信噪比约9 GB。
+`pipeline/runs.txt`的19个网络在一块RTX PRO 6000上训练，每个1到2.5小时，共约25 GPU小时（`reg_std_ss_v800`在A100上训练，重读对照的2个网络每批32帧）。另加锚点构建和评估若干小时。用`run_all.sh weights`可免去训练，只需评估，但锚点构建和全部评估仍要若干GPU小时、占100 GB以上硬盘。级联十个阶段网络的LMMSE锚点（`stage_anchor_snr*.pt`，每个网络7个；6.73%与10.44%保护区的六个网络各1.9 GB，更小保护区的四个网络各0.9到1.1 GB，共约112 GB）太大，不随release发布，`eval`会先用发布的网络重建它们（`code/build_stage_anchors.py`，GPU上每个网络几分钟）。请在GPU上重建：训练帧由CUDA随机数生成器抽取，在早先一版网络上核对过：重建的锚点与原锚点相差1%到2.5%（Frobenius范数），级联各行的NMSE变化不超过0.004 dB。在CPU上重建会抽到另一批帧，结果对不上论文。LMMSE锚点按信噪比网格缓存在`lmmse_v22/`，可能占用数十GB硬盘，构建联合锚点时显存建议不少于48 GB。表III至表VI的CPU步骤各需若干CPU小时，线性对照的锚点缓存在`lin_anchors_v22/`，每个信噪比约9 GB。
 
 ## 结果与论文的对应
 
 表、图、节号以论文为准。脚本都在`code/`，每条命令都在`pipeline/steps.sh`。
 
-| 论文内容 | 脚本 | 结果文件（`results/v21/`，参考值在`reference_results/`） |
+| 论文内容 | 脚本 | 结果文件（`results/v22/`，参考值在`reference_results/`） |
 |---|---|---|
 | 图2（各级随速度，两种保护区上的单级） | p5_r3_eval.py | p5_r3_std2.json，p5_r3_k11.json |
 | V-C节与图3，按更低速度设计的保护区，单级与三级（CPU） | p5_r3_eval.py | p5_r3_k3.json，p5_r3_k4.json，p5_r3_std2.json，p5_r3_k11.json |

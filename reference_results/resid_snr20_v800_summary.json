@@ -1,25 +1,25 @@
 {
  "S1": {
   "kurtosis_ci_contains_0": false,
-  "r2_linear": 0.0012572791155337493,
-  "r2_best_nonlinear": 0.14378723659259451,
-  "nonlinear_gain": 0.14252995747706076,
+  "r2_linear": 0.008076609926810474,
+  "r2_best_nonlinear": 0.17976927844799684,
+  "nonlinear_gain": 0.17169266852118636,
   "unpredictable": false,
   "label": "structured"
  },
  "S2": {
   "kurtosis_ci_contains_0": false,
-  "r2_linear": 0.19892774156925852,
-  "r2_best_nonlinear": 0.6599587479651986,
-  "nonlinear_gain": 0.4610310063959401,
+  "r2_linear": 0.23826537801026715,
+  "r2_best_nonlinear": 0.7059426108798947,
+  "nonlinear_gain": 0.4676772328696276,
   "unpredictable": false,
   "label": "structured"
  },
  "S3": {
   "kurtosis_ci_contains_0": false,
-  "r2_linear": 0.1112030492874051,
-  "r2_best_nonlinear": 0.46881064074934453,
-  "nonlinear_gain": 0.35760759146193943,
+  "r2_linear": 0.15181426636166562,
+  "r2_best_nonlinear": 0.412188624033593,
+  "nonlinear_gain": 0.2603743576719274,
   "unpredictable": false,
   "label": "structured"
  }

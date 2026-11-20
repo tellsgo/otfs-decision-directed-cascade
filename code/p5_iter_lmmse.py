@@ -29,4 +29,4 @@ for v in (250, 500, 650, 800, 1000):
     g = torch.Generator(device=dev); g.manual_seed(v); d = S(te).draw(256, g, speed=float(v), snr=snr)
     hs = run(d, L); res[v] = [nmse_db(h, d['H'])[0] for h in hs]
     print(f'SNR {snr:g} kmax2 {k2} v {v}:', ' '.join(f'{x:6.2f}' for x in res[v]), flush=True)
-json.dump(res, open(f'__OTFS_ROOT__/results/v21/p5_iter_lmmse_snr{snr:g}_k{k2}_L{L}.json', 'w'), indent=1)
+json.dump(res, open(f'__OTFS_ROOT__/results/v22/p5_iter_lmmse_snr{snr:g}_k{k2}_L{L}.json', 'w'), indent=1)

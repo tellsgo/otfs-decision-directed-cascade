@@ -41,7 +41,7 @@ from otfs5.sim import TRAIN_CITIES, UNSEEN_CITIES, Link, PathBank, Scenario, nms
 from otfs5.twostage import pilot_frame  # noqa: E402
 
 DEV = os.environ.get('OTFS_DEV', 'cuda')
-PATHS, RUNS, LMMSE = f'{ROOT}/paths', f'{ROOT}/runs_v21', f'{ROOT}/lmmse_v21'
+PATHS, RUNS, LMMSE = f'{ROOT}/paths', f'{ROOT}/runs_v22', f'{ROOT}/lmmse_v22'
 
 
 class LazyAnchor:

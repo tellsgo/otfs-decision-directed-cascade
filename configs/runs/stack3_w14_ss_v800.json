@@ -1,7 +1,7 @@
 {
  "cmd": "train",
- "out": "runs_v21/stack3_w14_ss_v800",
- "prev": "runs_v21/stack2_w14_ss_v800",
+ "out": "runs_v22/stack3_w14_ss_v800",
+ "prev": "runs_v22/stack2_w14_ss_v800",
  "steps": 25000,
  "bs": 64,
  "lr": 0.0002,
@@ -9,7 +9,7 @@
  "seed": 0,
  "mode": "reg",
  "anchor": "stack",
- "scale": 0.0025123796295149037,
+ "scale": 0.0018876494838052345,
  "model_channels": 32,
  "channel_mult": "1,2,4",
  "attention": "",

@@ -1,4 +1,4 @@
-"""Summary of p5m_reread.json against the receivers of Table II on the same frames (results/v21/p5_r3_w14.json,
+"""Summary of p5m_reread.json against the receivers of Table II on the same frames (results/v22/p5_r3_w14.json,
 p5_r3_std2.json), with paired user-cluster bootstrap intervals (2000 resamples, ratio of linear means, dB).
 
   python p5m_analyze_reread.py RERE.json OUT.json
@@ -10,7 +10,7 @@ import sys
 
 import numpy as np
 
-V21 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'results', 'v21')
+V21 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'results', 'v22')
 rr = json.load(open(sys.argv[1])); w = json.load(open(f'{V21}/p5_r3_w14.json')); st = json.load(open(f'{V21}/p5_r3_std2.json'))
 db = lambda x: 10 * math.log10(x)
 

@@ -1,4 +1,4 @@
-"""Summary of p5m_lit.json against the proposed cascade on the same frames (results/v21/p5_r3_std2.json), with paired
+"""Summary of p5m_lit.json against the proposed cascade on the same frames (results/v22/p5_r3_std2.json), with paired
 user-cluster bootstrap intervals of the NMSE difference (2000 resamples, ratio of linear means, as in the paper).
 
   python p5m_analyze_lit.py LIT.json OUT.json
@@ -10,7 +10,7 @@ import sys
 
 import numpy as np
 
-V21 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'results', 'v21')
+V21 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'results', 'v22')
 lit = json.load(open(sys.argv[1])); std = json.load(open(f'{V21}/p5_r3_std2.json'))
 db = lambda x: 10 * math.log10(x)
 

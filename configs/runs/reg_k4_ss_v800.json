@@ -3,7 +3,7 @@
  "teacher": null,
  "teacher_steps": "1t:8",
  "kd_alpha": 1.0,
- "out": "runs_v21/reg_k4_ss_v800",
+ "out": "runs_v22/reg_k4_ss_v800",
  "layout": "k4",
  "steps": 30000,
  "bs": 64,
@@ -26,7 +26,7 @@
  "schedule": "cosine",
  "anchor": "lmmse",
  "train_mode": "reg",
- "scale": 0.005226138203682728,
+ "scale": 0.005137467645404841,
  "params": 8262720,
  "overhead": 0.0394287109375
 }

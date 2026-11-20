@@ -15,7 +15,7 @@ The guard region of an embedded pilot is sized for a design Doppler, and a singl
 | `configs/runs/` | Training configuration of every network of the paper (the `config.json` saved at training time) |
 | `pipeline/` | The one-command steps: `train_run.py` trains, `steps.sh` evaluates, `check_results.py` compares |
 | `reference_results/` | The raw results behind the numbers in the paper, to compare your run against |
-| `results/v21/`, `runs_v21/`, `lmmse_v21/`, `lin_anchors_v21/` | Created by a run: results, networks, LMMSE anchors, anchors of the linear benchmarks |
+| `results/v22/`, `runs_v22/`, `lmmse_v22/`, `lin_anchors_v22/` | Created by a run: results, networks, LMMSE anchors, anchors of the linear benchmarks |
 
 ## Environment
 
@@ -42,17 +42,17 @@ The stages can also be run one at a time: `train`, `eval`, `check`. `CUDA_VISIBL
 CUDA_VISIBLE_DEVICES=0 PY=~/miniconda3/envs/otfs/bin/python bash run_all.sh
 ```
 
-Rerunning the same command after an interruption continues where it stopped: finished networks (a `DONE` file in their folder) and existing results are skipped, and a network that was half trained resumes from `last.pt`. A failed evaluation step does not stop the others: `eval` reports it, runs the remaining steps and lists every failure at the end (its log is in `results/v21/`). Run long jobs inside `tmux` or `screen`.
+Rerunning the same command after an interruption continues where it stopped: finished networks (a `DONE` file in their folder) and existing results are skipped, and a network that was half trained resumes from `last.pt`. A failed evaluation step does not stop the others: `eval` reports it, runs the remaining steps and lists every failure at the end (its log is in `results/v22/`). Run long jobs inside `tmux` or `screen`.
 
 ## Compute
 
-Training the 11 networks of the cascade and its controls takes about 49 GPU hours on one GPU (about 0.5 s per step). The six networks of the guard-design sweep (`reg/cas2/cas3_k3` and `_k4`) took about 3 hours per guard on an RTX PRO 6000. The two networks of the re-read control were trained on an RTX 3080 with micro-batches of 32 frames, about 4 hours each. Anchors and evaluation take a few hours more. With `run_all.sh weights` the training is skipped and only the evaluation remains: building the anchors and rerunning every evaluation still takes a few GPU hours and more than 100 GB of disk. The LMMSE anchors of the ten cascade stage networks (`stage_anchor_snr*.pt`, seven per network, 1.9 GB each for the six networks of the 6.73% and 10.44% guards and 0.9 to 1.1 GB each for the four of the smaller guards, about 112 GB in all) are too large for the release, so `eval` first rebuilds them from the released networks (`code/build_stage_anchors.py`, a few minutes per network on the GPU). Build them on the GPU: the frames come from the CUDA random generator, the rebuilt anchors then differ from those of the paper by 1 to 2.5% in Frobenius norm, and the NMSE of the cascade rows moves by at most 0.004 dB. A CPU build draws other frames and does not match the paper. The LMMSE anchors are cached per SNR in `lmmse_v21/` and can take tens of GB of disk; building the joint anchor needs at least 48 GB of GPU memory. The CPU steps of Tables III to VI take several CPU hours each, and the anchors of the linear benchmarks in `lin_anchors_v21/` take about 9 GB of disk per SNR.
+The 19 networks of `pipeline/runs.txt` were trained on one RTX PRO 6000, 1 to 2.5 hours each and about 25 GPU hours in all (`reg_std_ss_v800` on an A100, the two networks of the re-read control with micro-batches of 32 frames). Anchors and evaluation take a few hours more. With `run_all.sh weights` the training is skipped and only the evaluation remains: building the anchors and rerunning every evaluation still takes a few GPU hours and more than 100 GB of disk. The LMMSE anchors of the ten cascade stage networks (`stage_anchor_snr*.pt`, seven per network, 1.9 GB each for the six networks of the 6.73% and 10.44% guards and 0.9 to 1.1 GB each for the four of the smaller guards, about 112 GB in all) are too large for the release, so `eval` first rebuilds them from the released networks (`code/build_stage_anchors.py`, a few minutes per network on the GPU). Build them on the GPU: the frames come from the CUDA random generator, in a check with an earlier set of networks the rebuilt anchors differed from the original ones by 1 to 2.5% in Frobenius norm and the NMSE of the cascade rows moved by at most 0.004 dB. A CPU build draws other frames and does not match the paper. The LMMSE anchors are cached per SNR in `lmmse_v22/` and can take tens of GB of disk; building the joint anchor needs at least 48 GB of GPU memory. The CPU steps of Tables III to VI take several CPU hours each, and the anchors of the linear benchmarks in `lin_anchors_v22/` take about 9 GB of disk per SNR.
 
 ## Results and the paper
 
 Table, figure and section numbers refer to the paper. Every script is in `code/`, every command in `pipeline/steps.sh`.
 
-| In the paper | Script | Result file (`results/v21/`, reference in `reference_results/`) |
+| In the paper | Script | Result file (`results/v22/`, reference in `reference_results/`) |
 |---|---|---|
 | Fig. 2 (stages versus speed, single stage on both guards) | p5_r3_eval.py | p5_r3_std2.json, p5_r3_k11.json |
 | Sec. V-C and Fig. 3, guards designed for a lower speed, one and three stages (CPU) | p5_r3_eval.py | p5_r3_k3.json, p5_r3_k4.json, p5_r3_std2.json, p5_r3_k11.json |

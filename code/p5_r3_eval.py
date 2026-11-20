@@ -16,7 +16,7 @@ from otfs5.evaluate import load_net
 from otfs5.layouts import get_layout
 from otfs5.sim import TRAIN_CITIES, UNSEEN_CITIES, Link, PathBank, Scenario, nmse_db
 from otfs5.twostage import conv, decide, pilot_frame, stage2_input, wide_link
-import os; dev = os.environ.get('OTFS_DEV', 'cuda'); torch.set_num_threads(int(os.environ.get('OTFS_THREADS', '16'))); P = '__OTFS_ROOT__/paths'; R = '__OTFS_ROOT__/runs_v21'
+import os; dev = os.environ.get('OTFS_DEV', 'cuda'); torch.set_num_threads(int(os.environ.get('OTFS_THREADS', '16'))); P = '__OTFS_ROOT__/paths'; R = '__OTFS_ROOT__/runs_v22'
 FAM, OUT = sys.argv[1], sys.argv[2]
 SNRS = (10.0, 20.0); SPEEDS = (120.0, 250.0, 500.0, 650.0, 800.0); NB = 8
 

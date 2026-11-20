@@ -1,6 +1,6 @@
 """Summary of p5m_leak_snr{10,20}.json: per point (SNR, speed) the wide-window terms relative to
 the pilot response, their closed forms, the stage NMSE, the reproduction check against
-results/v21/p5_r3_std2.json and the comparison with receiver C (results/v21/p5_r3_w14.json, same frames).
+results/v22/p5_r3_std2.json and the comparison with receiver C (results/v22/p5_r3_w14.json, same frames).
 RESULTS_DIR holds p5m_leak_snr10.json and p5m_leak_snr20.json.
 
   python p5m_analyze_leak.py RESULTS_DIR OUT.json
@@ -11,7 +11,7 @@ import os
 import sys
 
 R = sys.argv[1]; OUT = sys.argv[2]
-V21 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'results', 'v21')
+V21 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'results', 'v22')
 std = json.load(open(f'{V21}/p5_r3_std2.json')); w14 = json.load(open(f'{V21}/p5_r3_w14.json'))
 db = lambda x: 10 * math.log10(x)
 S = lambda x: sum(x)

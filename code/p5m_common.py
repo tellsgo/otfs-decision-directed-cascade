@@ -1,7 +1,7 @@
 """Shared pieces of the CPU leakage measurements (p5m_leak.py).
 
-Reads the otfs5 library and the trained receivers read-only, from the folders that run_all.sh creates (runs_v21/,
-lmmse_v21/, paths/).  Frames are drawn exactly as in code/p5_r3_eval.py (same generator seeds), so the receivers of
+Reads the otfs5 library and the trained receivers read-only, from the folders that run_all.sh creates (runs_v22/,
+lmmse_v22/, paths/).  Frames are drawn exactly as in code/p5_r3_eval.py (same generator seeds), so the receivers of
 Table II are evaluated on the same frames.
 """
 import math
@@ -15,7 +15,7 @@ import torch  # noqa: E402
 
 torch.set_num_threads(int(os.environ.get('OTFS_THREADS', '14')))
 DEV = 'cpu'
-PATHS, RUNS, LMMSE_ROOT = f'{ROOT}/paths', f'{ROOT}/runs_v21', f'{ROOT}/lmmse_v21'
+PATHS, RUNS, LMMSE_ROOT = f'{ROOT}/paths', f'{ROOT}/runs_v22', f'{ROOT}/lmmse_v22'
 
 import otfs5.anchor as oa  # noqa: E402
 import otfs5.cascade as oc  # noqa: E402

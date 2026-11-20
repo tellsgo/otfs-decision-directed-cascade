@@ -1,25 +1,25 @@
 {
  "S1": {
   "kurtosis_ci_contains_0": false,
-  "r2_linear": 0.29819855026727804,
-  "r2_best_nonlinear": 0.38192633442227175,
-  "nonlinear_gain": 0.08372778415499371,
-  "unpredictable": false,
-  "label": "structured"
+  "r2_linear": 0.578258683314798,
+  "r2_best_nonlinear": 0.47831454264954076,
+  "nonlinear_gain": -0.09994414066525725,
+  "unpredictable": true,
+  "label": "non-Gaussian but unpredictable by the tested predictors"
  },
  "S2": {
   "kurtosis_ci_contains_0": false,
-  "r2_linear": 0.015352844060124493,
-  "r2_best_nonlinear": 0.41755046537657503,
-  "nonlinear_gain": 0.40219762131645054,
+  "r2_linear": 0.008620830797591794,
+  "r2_best_nonlinear": 0.37749931757512367,
+  "nonlinear_gain": 0.3688784867775319,
   "unpredictable": false,
   "label": "structured"
  },
  "S3": {
   "kurtosis_ci_contains_0": false,
-  "r2_linear": 0.006454612545573335,
-  "r2_best_nonlinear": 0.41389348359067,
-  "nonlinear_gain": 0.4074388710450967,
+  "r2_linear": 0.006281048352096752,
+  "r2_best_nonlinear": 0.3266098418057337,
+  "nonlinear_gain": 0.32032879345363696,
   "unpredictable": false,
   "label": "structured"
  }

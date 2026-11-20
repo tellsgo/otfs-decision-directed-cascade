@@ -2,7 +2,7 @@
 # Evaluations behind the paper, in order.  A result that already exists is skipped (delete it to recompute).
 # Run through run_all.sh (it sets ROOT and PY).  CPU-only steps use OTFS_THREADS threads (default 16).
 # A failed step is reported and the next steps still run; the summary at the end lists the failures (exit 1 if any).
-cd "$ROOT/code" || exit 1; R="$ROOT/runs_v21"; O="$ROOT/results/v21"
+cd "$ROOT/code" || exit 1; R="$ROOT/runs_v22"; O="$ROOT/results/v22"
 ev() { local out="$O/$1"; shift; if [ -f "$out" ]; then echo "[skip] $(basename "$out")"; return; fi
        echo "[eval] $(basename "$out")"; "$@" > "$out.log" 2>&1 && { DONE_N=$((DONE_N+1)); return; }
        echo "[FAILED] $(basename "$out"), see $out.log"; FAILED+=("$(basename "$out")"); }

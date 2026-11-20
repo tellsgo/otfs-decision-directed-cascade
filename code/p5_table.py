@@ -1,6 +1,6 @@
 """P5 table: NMSE, BER and hard-decision rate per frame versus speed (single stream, test cities)."""
 import json, math, sys
-R = sys.argv[1] if len(sys.argv) > 1 else '../results/v21'
+R = sys.argv[1] if len(sys.argv) > 1 else '../results/v22'
 cas = json.load(open(f'{R}/p5_cascade.json')) if len(sys.argv) < 3 else json.load(open(f'{R}/{sys.argv[2]}'))
 def h2(p): return 0.0 if p <= 0 else -p * math.log2(p) - (1 - p) * math.log2(1 - p)
 def rate(ber, ndata): return 2 * ndata * (1 - h2(ber))            # bits per frame through a BSC (hard decisions)

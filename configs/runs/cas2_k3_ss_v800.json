@@ -1,7 +1,7 @@
 {
  "cmd": "train",
- "out": "runs_v21/cas2_k3_ss_v800",
- "stage1": "runs_v21/reg_k3_ss_v800/best.pt",
+ "out": "runs_v22/cas2_k3_ss_v800",
+ "stage1": "runs_v22/reg_k3_ss_v800/best.pt",
  "prev": "",
  "kmax2": 6,
  "layout": "k3",
@@ -18,7 +18,7 @@
  "splits": "test,unseen",
  "mode": "reg",
  "anchor": "cascade",
- "scale": 0.004678954656553909,
+ "scale": 0.004470404393162803,
  "channel_mult": "1,2,4",
  "attention": "",
  "num_res_blocks": 2,

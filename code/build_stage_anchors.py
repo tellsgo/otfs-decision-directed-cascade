@@ -1,4 +1,4 @@
-"""Rebuild the LMMSE anchors of the cascade stages (runs_v21/cas*/stage_anchor_snr*.pt).
+"""Rebuild the LMMSE anchors of the cascade stages (runs_v22/cas*/stage_anchor_snr*.pt).
 
 The anchors are 7 x 1.9 GB per stage network, too large for the release, so they are rebuilt from the
 released networks with the producer of `cascade train`: frames of the training cities passed through the
@@ -25,7 +25,7 @@ from otfs5.sim import TRAIN_CITIES, PathBank, Scenario
 DEV = os.environ.get('OTFS_DEV', 'cuda')
 root = sys.argv[1]
 for name in sys.argv[2:]:
-    out = f'{root}/runs_v21/{name}'
+    out = f'{root}/runs_v22/{name}'
     if all(os.path.exists(f'{out}/stage_anchor_snr{s:+.1f}.pt') for s in SNR_GRID):
         print('[skip] anchors of', name, flush=True)
         continue

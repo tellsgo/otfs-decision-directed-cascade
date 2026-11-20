@@ -18,7 +18,7 @@ for all five, against the finite-sample loss of the sample LMMSE), and both the 
 
   P5M_SNRS=20 python p5m_linear.py OUT.json [NB]
   P5M_SNRS=20 P5M_SAME_N=1 P5M_NDRAW=32768 python p5m_linear.py OUT.json 8     # Table IV of the paper
-The LMMSE matrices are cached in lin_anchors_v21/ (about 9 GB per SNR with 32768 frames).
+The LMMSE matrices are cached in lin_anchors_v22/ (about 9 GB per SNR with 32768 frames).
 """
 import json
 import math
@@ -34,7 +34,7 @@ from otfs5.twostage import GenericLMMSE
 
 OUT = sys.argv[1]; NB = int(sys.argv[2]) if len(sys.argv) > 2 else 8
 assert len(SNRS) == 1, 'one SNR per run (memory)'
-SNR = SNRS[0]; CACHE = f'{ROOT}/lin_anchors_v21'; os.makedirs(CACHE, exist_ok=True)
+SNR = SNRS[0]; CACHE = f'{ROOT}/lin_anchors_v22'; os.makedirs(CACHE, exist_ok=True)
 NDRAW = int(os.environ.get('P5M_NDRAW', '8192')); SAME_N = os.environ.get('P5M_SAME_N') == '1'
 SPLITS = ('test', 'unseen') if SAME_N else ('test',)
 

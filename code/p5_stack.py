@@ -12,12 +12,12 @@ from otfs5.diffusion import build_unet, regress, regression_loss, to_real
 from otfs5.evaluate import load_net
 from otfs5.layouts import get_layout
 from otfs5.sim import TRAIN_CITIES, UNSEEN_CITIES, Link, PathBank, Scenario, nmse_db
-import os; dev = os.environ.get('OTFS_DEV', 'cuda'); PATHS = '__OTFS_ROOT__/paths'; R = '__OTFS_ROOT__/runs_v21'
+import os; dev = os.environ.get('OTFS_DEV', 'cuda'); PATHS = '__OTFS_ROOT__/paths'; R = '__OTFS_ROOT__/runs_v22'
 
 class LazyAnchor:
     """The cached w14 AnchorBank weights kept in host memory; one SNR point at a time on the GPU (free GPU memory is
     short of the 6.8 GB that all seven points need).  Every batch then uses a single SNR of the grid."""
-    def __init__(self, link, layout='w14', root='__OTFS_ROOT__/lmmse_v21'):
+    def __init__(self, link, layout='w14', root='__OTFS_ROOT__/lmmse_v22'):
         from otfs5.baselines import window_vectors
         self.wv = window_vectors; self.link = link; self.W = {}; self.cur = (None, None)
         tag = f'{layout}_v30-800_n16384_ue1_bs1.047_ss'

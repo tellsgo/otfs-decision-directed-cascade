@@ -1,7 +1,7 @@
 {
  "cmd": "train",
- "out": "runs_v21/cas2_k7_ss_v800",
- "stage1": "runs_v21/reg_std_ss_v800/best.pt",
+ "out": "runs_v22/cas2_k7_ss_v800",
+ "stage1": "runs_v22/reg_std_ss_v800/best.pt",
  "prev": "",
  "kmax2": 7,
  "layout": "std",
@@ -18,7 +18,7 @@
  "splits": "test,unseen",
  "mode": "reg",
  "anchor": "cascade",
- "scale": 0.004095608997013727,
+ "scale": 0.003938133604337188,
  "channel_mult": "1,2,4",
  "attention": "",
  "num_res_blocks": 2,
