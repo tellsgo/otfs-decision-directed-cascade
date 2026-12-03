@@ -56,18 +56,18 @@ Table, figure and section numbers refer to the paper. Every script is in `code/`
 |---|---|---|
 | Fig. 1 (inputs of stages 1 and 3 on one frame) | fig_system_data.py | fig1_system_frame.npz |
 | Fig. 2 (stages versus speed, single stage on both guards) | p5_r3_eval.py | p5_r3_std2.json, p5_r3_k11.json |
-| Sec. V-C and Fig. 3, guards designed for a lower speed, one and three stages (CPU) | p5_r3_eval.py | p5_r3_k3.json, p5_r3_k4.json, p5_r3_std2.json, p5_r3_k11.json |
+| Sec. V-B and Fig. 3, guards designed for a lower speed, one and three stages (CPU) | p5_r3_eval.py | p5_r3_k3.json, p5_r3_k4.json, p5_r3_std2.json, p5_r3_k11.json |
 | Table II, rows A, C, C+1, C+2, proposed, the 10.44% guard and the leakage row (CPU) | p5_r3_eval.py | p5_r3_w14.json, p5_r3_std2.json, p5_r3_k11.json |
-| Table II, row B and the independent Monte Carlo set of frames of Sec. V-A and V-B | otfs5/cascade.py, otfs5/evaluate.py | p5_cas_k7.json, p5_cascade.json, p5_std1.json, p5_std1_s10.json, p5_k11.json, p5_k11_s10.json, p5_cas_k11.json |
-| Table II, rows Re-read, stage 2 and stage 3, and Sec. V-D | p5m_reread.py, p5m_analyze_reread.py | p5m_reread.json, p5m_reread_summary.json |
-| Sec. V-D, last residual block of every stage network (CPU) | p5m_lastblock.py | p5m_lastblock.json |
-| Table III, Sec. IV and V-E, leakage after cancellation term by term and its closed forms (CPU) | p5m_leak.py, p5m_analyze_leak.py | p5m_leak_snr20.json, p5m_leak_snr10.json, p5m_leak_summary.json |
-| Sec. V-E, decision errors per frame; Sec. V-G, leakage of Lit-W; Sec. V-H, linear R² of the stage-2 residual (CPU) | p5m_checks.py | p5m_checks.json |
-| Table IV and Sec. V-F, linear benchmarks and the clean-window ceiling, 32768 training frames per anchor (CPU) | p5m_linear.py, p5m_analyze_linear.py | p5m_linear32k_snr20.json, p5m_linear32k_snr10.json, p5m_linear32k_summary.json |
-| Table V and Sec. V-G, iterative read-out of the literature (CPU); row S3-lin from Table IV, row Learned S3 from p5_r3_std2.json | p5m_lit.py, p5m_analyze_lit.py | p5m_lit.json, p5m_lit_summary.json |
-| Table VI and Sec. V-H, residual structure after the anchor of every stage (CPU) | p5m_resid.py, residual_test/residual_test.py | resid_snr20_v250_S{1,2,3}.json, resid_snr20_v800_S{1,2,3}.json and their _summary.json |
-| Sec. V-I, rate proxy | computed from the per-frame bit errors | p5_r3_*.json |
-| Sec. V-A, window width, and Sec. V-J, sensitivity to decision errors (linear cascade) | p5_iter_lmmse.py, p5_twostage_lmmse.py | p5_iter_lmmse_*.json, p5_twostage_lmmse_snr20.json |
+| Table II, row B and the independent Monte Carlo set of frames of Secs. V-A to V-C | otfs5/cascade.py, otfs5/evaluate.py | p5_cas_k7.json, p5_cascade.json, p5_std1.json, p5_std1_s10.json, p5_k11.json, p5_k11_s10.json, p5_cas_k11.json |
+| Table II, rows Re-read, stage 2 and stage 3, and Sec. V-C | p5m_reread.py, p5m_analyze_reread.py | p5m_reread.json, p5m_reread_summary.json |
+| Sec. V-C, last residual block of every stage network (CPU) | p5m_lastblock.py | p5m_lastblock.json |
+| Table III, Sec. IV and V-D, leakage after cancellation term by term and its closed forms (CPU) | p5m_leak.py, p5m_analyze_leak.py | p5m_leak_snr20.json, p5m_leak_snr10.json, p5m_leak_summary.json |
+| Sec. V-D, decision errors per frame; Sec. V-E, leakage of Lit-W; Sec. V-F, linear R² of the stage-2 residual (CPU) | p5m_checks.py | p5m_checks.json |
+| Table IV and Sec. V-E, linear benchmarks and the clean-window ceiling, 32768 training frames per anchor (CPU) | p5m_linear.py, p5m_analyze_linear.py | p5m_linear32k_snr20.json, p5m_linear32k_snr10.json, p5m_linear32k_summary.json |
+| Table V and Sec. V-E, iterative read-out of the literature (CPU); row S3-lin from Table IV, row Learned S3 from p5_r3_std2.json | p5m_lit.py, p5m_analyze_lit.py | p5m_lit.json, p5m_lit_summary.json |
+| Table VI and Sec. V-F, residual structure after the anchor of every stage (CPU) | p5m_resid.py, residual_test/residual_test.py | resid_snr20_v250_S{1,2,3}.json, resid_snr20_v800_S{1,2,3}.json and their _summary.json |
+| Sec. V-G, rate proxy | computed from the per-frame bit errors | p5_r3_*.json |
+| Sec. V-D, window width and sensitivity to decision errors (linear cascade) | p5_iter_lmmse.py, p5_twostage_lmmse.py | p5_iter_lmmse_*.json, p5_twostage_lmmse_snr20.json |
 | Sec. II, singular-mode energy | rank_stats.py | rank_stats.json |
 | Layout sweep behind the choice of frame (not quoted in the paper) | sweep_p5.py | p5_sweep.json |
 
