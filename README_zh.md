@@ -54,6 +54,7 @@ CUDA_VISIBLE_DEVICES=0 PY=~/miniconda3/envs/otfs/bin/python bash run_all.sh
 
 | 论文内容 | 脚本 | 结果文件（`results/v22/`，参考值在`reference_results/`） |
 |---|---|---|
+| 图1（同一帧上第1级与第3级的输入） | fig_system_data.py | fig1_system_frame.npz |
 | 图2（各级随速度，两种保护区上的单级） | p5_r3_eval.py | p5_r3_std2.json，p5_r3_k11.json |
 | V-C节与图3，按更低速度设计的保护区，单级与三级（CPU） | p5_r3_eval.py | p5_r3_k3.json，p5_r3_k4.json，p5_r3_std2.json，p5_r3_k11.json |
 | 表II中A、C、C+1、C+2、本文级联、10.44%保护区各行与泄漏行（CPU） | p5_r3_eval.py | p5_r3_w14.json，p5_r3_std2.json，p5_r3_k11.json |

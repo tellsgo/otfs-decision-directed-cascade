@@ -54,6 +54,7 @@ Table, figure and section numbers refer to the paper. Every script is in `code/`
 
 | In the paper | Script | Result file (`results/v22/`, reference in `reference_results/`) |
 |---|---|---|
+| Fig. 1 (inputs of stages 1 and 3 on one frame) | fig_system_data.py | fig1_system_frame.npz |
 | Fig. 2 (stages versus speed, single stage on both guards) | p5_r3_eval.py | p5_r3_std2.json, p5_r3_k11.json |
 | Sec. V-C and Fig. 3, guards designed for a lower speed, one and three stages (CPU) | p5_r3_eval.py | p5_r3_k3.json, p5_r3_k4.json, p5_r3_std2.json, p5_r3_k11.json |
 | Table II, rows A, C, C+1, C+2, proposed, the 10.44% guard and the leakage row (CPU) | p5_r3_eval.py | p5_r3_w14.json, p5_r3_std2.json, p5_r3_k11.json |

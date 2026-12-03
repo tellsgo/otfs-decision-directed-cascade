@@ -61,4 +61,6 @@ ev p5_iter_lmmse_snr20_k31_L3.json $PY p5_iter_lmmse.py 20 31 3
 ev p5_iter_lmmse_snr10_k14_L3.json $PY p5_iter_lmmse.py 10 14 3
 ev p5_sweep.json $PY sweep_p5.py
 ev rank_stats.json $PY rank_stats.py
+# Fig. 1, one frame of Table II (seen cities, 20 dB, batch 0) split into pilot response, data and leakage after stages 1 and 2 (CPU)
+ev fig1_system_frame.npz $CPU OTFS_REPO=$ROOT $PY fig_system_data.py $O/fig1_system_frame.npz
 echo P5 EVALUATIONS FINISHED; summary
