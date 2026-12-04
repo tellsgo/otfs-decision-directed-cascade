@@ -31,7 +31,7 @@ pip install -r requirements.txt
 
 ```
 bash run_all.sh smoke                     # environment check: minutes on a GPU, about half an hour with OTFS_DEV=cpu
-bash run_all.sh weights                   # download the trained networks of the paper (433 MB release asset)
+bash run_all.sh weights                   # download the trained networks of the paper (632 MB release asset)
 bash run_all.sh eval && bash run_all.sh check   # rerun every evaluation and compare with the paper
 bash run_all.sh                           # or the full reproduction: train every network, evaluate, compare
 ```

@@ -32,7 +32,7 @@ pip install -r requirements.txt
 
 ```
 bash run_all.sh smoke    # 先做环境检查：GPU上几分钟；没有GPU时加 OTFS_DEV=cpu，约半小时
-bash run_all.sh weights  # 下载论文训练好的网络（433 MB，GitHub release），之后 eval、check 不必训练
+bash run_all.sh weights  # 下载论文训练好的网络（632 MB，GitHub release），之后 eval、check 不必训练
 bash run_all.sh          # 完整复现：训练全部网络，跑全部评估，最后和论文数字对比
 ```
 
